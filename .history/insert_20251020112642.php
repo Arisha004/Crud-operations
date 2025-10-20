@@ -1,0 +1,20 @@
+<?php
+include 'db.php';
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+    $name = $_POST['name'];
+    $description = $_POST['description'];
+    $priority = $_POST['priority'];
+    $due_date = $_POST['due_date'];
+  
+    $sql = "INSERT INTO task (name,description,priority,due_date ) VALUES ('$name', '$description ', '$priority', '$due_date', '$education', '$experience', '$skills')";
+    if($conn->query($sql)==true){
+        echo "<h2> new record created successfully </h2>";
+        echo "<p><a href='index.html'>Go Back</a></p>";
+    }
+    else{
+        echo "error".$sql."<br>".$conn->error;
+    }
+
+}
+
+?>
